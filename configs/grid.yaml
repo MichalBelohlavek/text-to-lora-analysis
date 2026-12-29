@@ -1,0 +1,248 @@
+# 2-factor SNI grid: task type x content domain. PROPOSAL written by
+# a scan of the upstream task metadata, then pruned by hand.
+# candidates: 479 tasks from train_ds_names of gemma (assets/trained_t2l/gemma_2b_t2l/args.yaml)
+# Audit rule: registry.load_grid enumerates every (type, domain) cell and raises on
+# empty ones. missing_cells below records what the scan could NOT fill -- if a cell
+# is dropped, drop its whole row or column here, never leave it silently empty.
+# shared_input_corpora lists corpora hosting several task types: the same input text
+# under different tasks, which is what makes activation diffs attributable.
+# held_out_ids: derived from the active checkpoint's args.yaml as the lol tasks it was
+# EVALUATED on but never TRAINED on -- unseen by the released checkpoint, deliberately
+# NOT part of the grid. Oracle availability is UNRESOLVED: resolve_oracle_dir returns
+# None for every one of them, so no zero-shot-vs-oracle arm can be built yet.
+task_types:
+- answer_generation
+- classification
+- text_generation
+domains:
+- commonsense
+- dialogue
+- knowledge
+- linguistic
+- symbolic
+cells:
+  answer_generation/commonsense:
+  - lol_067
+  - lol_068
+  - lol_072
+  - lol_1217
+  answer_generation/dialogue:
+  - lol_247
+  - lol_563
+  - lol_565
+  answer_generation/knowledge:
+  - lol_1400
+  - lol_1431
+  - lol_1564
+  - lol_1656
+  answer_generation/linguistic:
+  - lol_075
+  - lol_330
+  - lol_625
+  - lol_740
+  answer_generation/symbolic:
+  - lol_1518
+  - lol_750
+  - lol_751
+  - lol_753
+  classification/commonsense:
+  - lol_069
+  - lol_070
+  - lol_1196
+  - lol_1197
+  classification/dialogue:
+  - lol_1599
+  - lol_564
+  - lol_566
+  - lol_925
+  classification/knowledge:
+  - lol_1294
+  - lol_1434
+  - lol_1565
+  - lol_346
+  classification/linguistic:
+  - lol_1347
+  - lol_1418
+  - lol_1429
+  - lol_1583
+  classification/symbolic:
+  - lol_089
+  - lol_092
+  - lol_211
+  - lol_834
+  text_generation/commonsense:
+  - lol_1380
+  - lol_1566
+  - lol_1596
+  - lol_300
+  text_generation/dialogue:
+  - lol_1603
+  - lol_550
+  - lol_926
+  - lol_1713
+  text_generation/knowledge:
+  - lol_1401
+  - lol_593
+  - lol_671
+  text_generation/linguistic:
+  - lol_1582
+  - lol_627
+  - lol_628
+  - lol_964
+  text_generation/symbolic:
+  - lol_110
+  - lol_210
+  - lol_127
+  - lol_128
+held_out_ids:
+- lol_035
+- lol_039
+- lol_1557
+- lol_202
+- lol_304
+- lol_362
+- lol_614
+- lol_701
+- lol_706
+- lol_710
+- lol_726
+missing_cells: []
+shared_input_corpora:
+  abductivenli:
+  - answer_generation
+  - classification
+  amazonreview:
+  - classification
+  - text_generation
+  ambigqa:
+  - question_generation
+  - text_generation
+  atomic:
+  - answer_generation
+  - classification
+  bless:
+  - classification
+  - text_generation
+  check:
+  - classification
+  - symbolic_ops
+  circa:
+  - answer_generation
+  - classification
+  - question_generation
+  coached:
+  - classification
+  - text_generation
+  dbpedia:
+  - answer_generation
+  - classification
+  discofuse:
+  - answer_generation
+  - classification
+  - text_generation
+  dream:
+  - answer_generation
+  - question_generation
+  evalution:
+  - classification
+  - extraction
+  event2mind:
+  - classification
+  - text_generation
+  gap:
+  - answer_generation
+  - classification
+  - extraction
+  glue:
+  - classification
+  - text_modification
+  gooaq:
+  - answer_generation
+  - question_generation
+  hatexplain:
+  - answer_generation
+  - classification
+  head:
+  - answer_generation
+  - classification
+  hybridqa:
+  - answer_generation
+  - classification
+  imdb:
+  - answer_generation
+  - classification
+  logic2text:
+  - classification
+  - text_generation
+  miscellaneous:
+  - answer_generation
+  - text_modification
+  mwsc:
+  - answer_generation
+  - question_generation
+  obqa:
+  - answer_generation
+  - question_generation
+  - text_generation
+  ohsumed:
+  - answer_generation
+  - summarization
+  poki:
+  - classification
+  - text_generation
+  propara:
+  - classification
+  - question_generation
+  - text_generation
+  qa:
+  - answer_generation
+  - question_generation
+  - text_generation
+  qasper:
+  - answer_generation
+  - question_generation
+  quarel:
+  - answer_generation
+  - text_generation
+  sciq:
+  - question_generation
+  - text_generation
+  semeval:
+  - answer_generation
+  - classification
+  smcalflow:
+  - classification
+  - text_generation
+  socialiqa:
+  - answer_generation
+  - classification
+  squad1.1:
+  - answer_generation
+  - question_generation
+  stereoset:
+  - classification
+  - text_generation
+  storycloze:
+  - classification
+  - text_generation
+  swag:
+  - answer_generation
+  - text_generation
+  swap:
+  - classification
+  - symbolic_ops
+  torque:
+  - classification
+  - extraction
+  triviaqa:
+  - answer_generation
+  - classification
+  wiki:
+  - classification
+  - text_modification
+  xlwic:
+  - answer_generation
+  - text_generation
+  yelp:
+  - classification
+  - text_modification

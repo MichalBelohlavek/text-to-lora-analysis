@@ -1,0 +1,129 @@
+{
+  "profile": "gemma",
+  "meta": {
+    "attn_implementation": "eager",
+    "profile": "gemma",
+    "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+    "module_order": "q_proj,v_proj"
+  },
+  "bank_a": "assets/oracles",
+  "bank_b": "assets/oracles_seed2",
+  "tasks": [
+    "lol_039",
+    "lol_1418",
+    "lol_202",
+    "lol_304",
+    "lol_330",
+    "lol_834"
+  ],
+  "adapter_config": {
+    "r": 8,
+    "lora_alpha": 16,
+    "use_rslora": true,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "n_slots": 52,
+  "seed": 1234,
+  "n_null": 500,
+  "sigma": {
+    "n_rows": 4096,
+    "n_prompts": 256
+  },
+  "by_pair": [
+    {
+      "pair": "oracle_a_vs_oracle_b",
+      "module": "q_proj",
+      "slots": 156,
+      "subspace_overlap": 1.7609981503,
+      "overlap_null": 0.0312582759,
+      "overlap_over_null": 56.3370212176,
+      "frobenius_cosine": 0.0609672165,
+      "norm_ratio": 0.986529335,
+      "frac_p_below_05": 1.0,
+      "sigma_cosine": 0.5394992965
+    },
+    {
+      "pair": "oracle_a_vs_oracle_b",
+      "module": "v_proj",
+      "slots": 156,
+      "subspace_overlap": 2.3151312186,
+      "overlap_null": 0.0623478752,
+      "overlap_over_null": 37.1324798567,
+      "frobenius_cosine": 0.1172625771,
+      "norm_ratio": 0.9796196013,
+      "frac_p_below_05": 1.0,
+      "sigma_cosine": 0.7182196502
+    },
+    {
+      "pair": "t2l_vs_oracle_a",
+      "module": "q_proj",
+      "slots": 156,
+      "subspace_overlap": 0.0584010507,
+      "overlap_null": 0.0312582759,
+      "overlap_over_null": 1.8683388353,
+      "frobenius_cosine": 0.0007577774,
+      "norm_ratio": 10.9409131012,
+      "frac_p_below_05": 0.9551282051,
+      "sigma_cosine": 0.0101927496
+    },
+    {
+      "pair": "t2l_vs_oracle_a",
+      "module": "v_proj",
+      "slots": 156,
+      "subspace_overlap": 0.1066647608,
+      "overlap_null": 0.0623478752,
+      "overlap_over_null": 1.7108002563,
+      "frobenius_cosine": 0.0032114804,
+      "norm_ratio": 10.4029155366,
+      "frac_p_below_05": 0.8205128205,
+      "sigma_cosine": 0.0427281017
+    },
+    {
+      "pair": "t2l_vs_oracle_b",
+      "module": "q_proj",
+      "slots": 156,
+      "subspace_overlap": 0.0580233639,
+      "overlap_null": 0.0312582759,
+      "overlap_over_null": 1.8562560572,
+      "frobenius_cosine": 0.0005968986,
+      "norm_ratio": 9.9334041068,
+      "frac_p_below_05": 0.8974358974,
+      "sigma_cosine": 0.0105903265
+    },
+    {
+      "pair": "t2l_vs_oracle_b",
+      "module": "v_proj",
+      "slots": 156,
+      "subspace_overlap": 0.1076023341,
+      "overlap_null": 0.0623478752,
+      "overlap_over_null": 1.7258380311,
+      "frobenius_cosine": 0.002602961,
+      "norm_ratio": 9.8091695922,
+      "frac_p_below_05": 0.8461538462,
+      "sigma_cosine": 0.0471076569
+    }
+  ],
+  "depth_gradient": {
+    "oracle_a_vs_oracle_b": {
+      "spearman_layer_vs_overlap_v_proj": 0.8143235455958376,
+      "p": 3.2403024418938275e-38,
+      "deep_v_proj_overlap_over_null": 56.08679386497447,
+      "shallow_v_proj_overlap_over_null": 22.677894373852943
+    },
+    "t2l_vs_oracle_a": {
+      "spearman_layer_vs_overlap_v_proj": 0.7413656220608091,
+      "p": 1.8220426568190534e-28,
+      "deep_v_proj_overlap_over_null": 11.947010629980998,
+      "shallow_v_proj_overlap_over_null": 1.4355971287450309
+    },
+    "t2l_vs_oracle_b": {
+      "spearman_layer_vs_overlap_v_proj": 0.7210383754151235,
+      "p": 2.5690837605573586e-26,
+      "deep_v_proj_overlap_over_null": 12.337819097502724,
+      "shallow_v_proj_overlap_over_null": 1.4984111541955427
+    }
+  }
+}

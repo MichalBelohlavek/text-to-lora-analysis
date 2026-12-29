@@ -1,0 +1,87 @@
+{
+  "profile": "gemma",
+  "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+  "source_run": "exp00_level0_parametric",
+  "source_meta": {
+    "attn_implementation": "eager",
+    "profile": "gemma",
+    "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+    "module_order": "q_proj,v_proj"
+  },
+  "estimand": "per-description mean over the source run's descriptions, the same population that produced mean_adapter.safetensors",
+  "n_adapters": 240,
+  "n_slots": 52,
+  "scaling": 5.656854249492381,
+  "seed": 1234,
+  "reconstruction": {
+    "n_checked": 24,
+    "max_relative_error": 2.2710231496061251e-07,
+    "tolerance": 1e-05,
+    "passed": true,
+    "worst_row": {
+      "layer": 12,
+      "module": "v_proj",
+      "max_abs_A": 1.0438783740185364e-08,
+      "max_rel_A": 1.4352938442905933e-07,
+      "max_abs_B": 1.2127797162364562e-08,
+      "max_rel_B": 2.2710231496061251e-07,
+      "max_rel": 2.2710231496061251e-07
+    }
+  },
+  "haar_null": {
+    "q_proj": {
+      "mean": 0.031258275859604695,
+      "sd": 0.005230995726534233,
+      "q95": 0.04028829079788111,
+      "max": 0.04780556324487714,
+      "analytic_mean": 0.03125,
+      "d": 2048,
+      "r": 8,
+      "n_samples": 500
+    },
+    "v_proj": {
+      "mean": 0.06234787516247691,
+      "sd": 0.010509140255094418,
+      "q95": 0.08074027400218493,
+      "max": 0.0945278905018963,
+      "analytic_mean": 0.0625,
+      "d": 1024,
+      "r": 8,
+      "n_samples": 500
+    }
+  },
+  "sigma": {
+    "enabled": true,
+    "source": "results/level2_pairs/sigma_factors.safetensors",
+    "identity": {
+      "n_prompts": 256,
+      "n_rows": 4096,
+      "max_length": 512,
+      "seed": 1234,
+      "attn": "flash_attention_2",
+      "profile": "gemma"
+    },
+    "note": "subspace quantities are metric-free (in_metric moves only A) and are reported once, in the Frobenius pass"
+  },
+  "pooled": {
+    "median_bias_cosine": 0.4237425292918159,
+    "median_single_adapter_cosine": 0.7968896070100207,
+    "slots_where_bias_beats_the_median_adapter": 0,
+    "n_slots": 52,
+    "median_bias_overlap": 2.872818712621929,
+    "median_single_adapter_overlap": 6.162358340634133,
+    "median_constant_cosine": 0.9956281117173358,
+    "median_constant_gap": 0.09345349003100414,
+    "slots_with_constant_gap_over_10pct": 21,
+    "median_quadratic_share": 0.10984259245817986,
+    "median_quadratic_energy": 0.10758968299799479,
+    "slots_with_quadratic_over_15pct": 9,
+    "median_term_cross_budget": -0.007946495355383729,
+    "median_pert_cross_budget": 0.012507891792073653,
+    "median_deviation_over_constant": 0.7487707028343412,
+    "depth_trend_bias_cosine": -0.7016615782843396,
+    "depth_trend_single_adapter_cosine": 0.7527443179743852,
+    "depth_trend_quadratic": -0.7761501217788543,
+    "max_closure_error": 5.240252676230739e-14
+  }
+}

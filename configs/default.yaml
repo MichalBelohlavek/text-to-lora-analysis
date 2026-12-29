@@ -1,0 +1,52 @@
+# Model profiles. The results in this repository use gemma.
+profile: gemma
+
+profiles:
+  gemma:
+    base_model: google/gemma-2-2b-it
+    t2l_checkpoint: assets/trained_t2l/gemma_2b_t2l   # 256-dimensional task code
+    paper_reference: table8
+  mistral:
+    base_model: mistralai/Mistral-7B-Instruct-v0.2
+    t2l_checkpoint: assets/trained_t2l/mistral_7b_t2l # 64-dimensional task code
+    paper_reference: table2
+
+# eager runs on any hardware. flash_attention_2 is faster on recent GPUs. Keep it the same within
+# any set of runs that is compared.
+attn_implementation: eager
+
+# Which trained layer-type embedding each target module gets. peft stores target_modules as a set and
+# upstream reads it in iteration order, which Python randomises per process, so it is pinned here.
+# null means the order in the checkpoint's own args.yaml.
+module_order: null
+
+device: cpu
+
+gates:
+  benchmark: boolq
+  # Numbers from the upstream README for the released checkpoints under current package versions.
+  published:
+    gemma: {boolq: 82.27, use_icl: true, source: "README Gemma-2-2b-it table, T2L + ICL"}
+    mistral: {boolq: 84.62, use_icl: false, source: "README Mistral-7B-Instruct-v0.2 table, T2L"}
+  tolerance_pts: 1.5
+  vllm: false
+
+paths:
+  vendor: text-to-lora
+  assets: assets
+  cache: results/cache
+  results: results
+  custom_data: data/custom
+
+eval:
+  backend: hf            # hf can be hooked, vllm is faster
+  subsample: 300
+  subsample_mode: slice  # slice = the first n rows of the evaluation split
+  seed: 1234
+  max_new_tokens: 512    # the runs in results/ used 128, passed on the command line
+  batch_size: 8
+  n_descriptions: 3
+
+capture:
+  save_dtype: float16
+  store: summaries

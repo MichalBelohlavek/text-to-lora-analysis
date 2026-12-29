@@ -1,0 +1,21 @@
+[project]
+name = "text-to-lora-analysis"
+version = "0.1.0"
+description = "A first look inside released Text-to-LoRA checkpoints"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# transformers and peft come with the text-to-lora install, whose versions must win. See scripts/bootstrap.sh.
+dependencies = ["numpy", "scipy", "pandas", "pyarrow", "matplotlib", "pyyaml", "safetensors"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,45 @@
+{
+  "profile": "gemma",
+  "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+  "meta": {
+    "attn_implementation": "eager",
+    "profile": "gemma",
+    "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+    "module_order": "q_proj,v_proj"
+  },
+  "n_tasks": 30,
+  "n_descriptions_per_task": 8,
+  "n_adapters": 240,
+  "n_slots": 52,
+  "scaling": 5.656854249492381,
+  "seed": 1234,
+  "pooled": {
+    "ss_total": 354381.65555699705,
+    "ss_within": 55939.366272744686,
+    "ss_between": 298442.2892842524,
+    "n": 240,
+    "n_groups": 30,
+    "icc": 0.8246902161342609,
+    "variance_share": 0.8421493737173773,
+    "ms_between": 10291.11342359491,
+    "ms_within": 266.37793463211756,
+    "var_between": 1253.0919361203491,
+    "var_within": 266.37793463211756,
+    "k0": 8.0
+  },
+  "permutation_null": {
+    "observed": 0.8246902161342609,
+    "null_mean": 0.0004663751729056968,
+    "null_sd": 0.010037355392884095,
+    "null_q95": 0.01782828340736989,
+    "null_max": 0.03393691100223165,
+    "p": 0.000999000999000999,
+    "n_perm": 1000
+  },
+  "mean_adapter_deviation": {
+    "median": 0.6743498804023313,
+    "mean": 0.6874221192689928,
+    "mean_adapter_norm": 54.36447554779321
+  },
+  "mean_adapter_rank8_retained_energy": null
+}

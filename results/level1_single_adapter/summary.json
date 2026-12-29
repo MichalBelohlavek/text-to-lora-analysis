@@ -1,0 +1,61 @@
+{
+  "profile": "gemma",
+  "meta": {
+    "attn_implementation": "flash_attention_2",
+    "profile": "gemma",
+    "checkpoint": "assets/trained_t2l/gemma_2b_t2l",
+    "module_order": "q_proj,v_proj"
+  },
+  "n_tasks": 48,
+  "n_slots": 52,
+  "scaling": 5.656854249492381,
+  "seed": 1234,
+  "profile_shape": {
+    "observed": 0.9873704048409283,
+    "null_mean": 0.9028792769573178,
+    "null_sd": 0.0003970417640678534,
+    "null_q95": 0.903576101865964,
+    "null_max": 0.9042617541469821,
+    "p": 0.000999000999000999,
+    "n_perm": 1000,
+    "n_tasks": 48,
+    "n_slots": 52
+  },
+  "effective_rank": {
+    "q_proj": {
+      "stable_rank": 5.510733902927582,
+      "entropy_rank": 7.946557569067737,
+      "participation_ratio": 7.57940437158744
+    },
+    "v_proj": {
+      "stable_rank": 5.267212371594505,
+      "entropy_rank": 7.93547827991335,
+      "participation_ratio": 7.488352197833804
+    }
+  },
+  "sigma": {
+    "n_rows": 4096,
+    "n_prompts": 256,
+    "semi_norm": false
+  },
+  "oracles_found": [
+    "lol_035",
+    "lol_039",
+    "lol_067",
+    "lol_068",
+    "lol_072",
+    "lol_089",
+    "lol_110",
+    "lol_1196",
+    "lol_1217",
+    "lol_1418",
+    "lol_1557",
+    "lol_202",
+    "lol_247",
+    "lol_304",
+    "lol_330",
+    "lol_362",
+    "lol_563",
+    "lol_834"
+  ]
+}
