@@ -343,7 +343,7 @@ def test_components_reconstruct_the_adapter_and_carry_its_singular_values():
     for c in comps[1:]:
         total = total + c
     assert total.frobenius_norm() == pytest.approx(x.frobenius_norm())
-    assert (total - x).frobenius_norm() < 1e-9 * x.frobenius_norm()
+    assert np.allclose(dense(total), dense(x), rtol=0, atol=1e-12)
     assert np.allclose(sorted(c.frobenius_norm() for c in comps),
                        sorted(x.singular_values()))
 
