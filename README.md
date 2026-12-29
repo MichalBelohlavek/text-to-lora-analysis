@@ -133,7 +133,7 @@ No model weights are included, and neither are the adapters.
 ## Credits
 
 The method, the checkpoints and the task descriptions come from the Text-to-LoRA authors (Apache-2.0).
-The tasks come from Lots-of-LoRAs and Super-NaturalInstructions. I used AI assistants (Claude) for much
-of the code and for editing the text. Errors are mine.
+The tasks come from Lots-of-LoRAs and Super-NaturalInstructions. AI assistants helped with the
+code and the editing. Any errors are mine.
 
 Michal Bělohlávek, 2026. MIT licence for the code in this repository.
